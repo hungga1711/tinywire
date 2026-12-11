@@ -31,7 +31,7 @@
     "test": "node --test test/*.test.js",
     "bench": "node bench/codec.mjs",
     "bench:fanout": "node bench/fanout.mjs",
-    "prepack": "cp ../README.md ../LICENSE . && mkdir -p docs && cp ../docs/memory.svg docs/"
+    "prepack": "cp ../README.md ../LICENSE . && mkdir -p docs && cp ../docs/chart.svg docs/"
   },
   "keywords": [
     "websocket",

@@ -125,7 +125,7 @@ other three.
 
 ```sh
 cd bench
-./all.sh                     # about an hour; writes results/*.jsonl and docs/memory.svg
+./all.sh                     # about an hour; writes results/*.jsonl and docs/chart.svg
 ./node.sh results/x.jsonl "plain deflate tinywire" 1000 "250,500:20,1000,2000"   # one Node.js run
 ./go.sh results/y.jsonl < go.cfg                                                # the Go runs
 ```

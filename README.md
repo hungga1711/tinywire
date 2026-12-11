@@ -28,10 +28,11 @@ hub.subscribe('room:42', ws);                           // any WebSocket
 hub.publish('room:42', { author: 'ada', text: 'hello' }); // any JSON-like object
 ```
 
-No schema, no native build, works with the WebSocket library you already use,
-in Node.js and browsers.
+Each message is encoded and compressed once, and every subscriber of the
+channel receives the same bytes. No schema, no native build, works with the
+WebSocket library you already use, in Node.js and browsers.
 
-![Node.js server memory as connections grow](docs/memory.svg)
+![tinywire against ws with and without permessage-deflate: memory, throughput and bytes](docs/chart.svg)
 
 Broadcasting to 1,000 connections from one CPU core:
 
@@ -44,16 +45,38 @@ Broadcasting to 1,000 connections from one CPU core:
 
 Every decoded message was checked against the original. [All benchmarks →](docs/benchmarks.md)
 
-## How
+## How it works
 
-permessage-deflate compresses each message once per subscriber and keeps a
-zlib context for every connection. tinywire compresses it **once per channel**
-and sends the same bytes to everyone.
+```
+permessage-deflate                           tinywire
 
-- **Shape learning.** Field names are sent once; after that, only values.
-- **One zstd stream per channel**, restarted from a small shared history when
-  somebody joins, so a newcomer downloads a few kilobytes, not the stream.
-- **A dictionary learned from your own traffic**, so new channels start warm.
+message ─┬─ compress ─▶ client 1             message ─ compress once ─┬─▶ client 1
+         ├─ compress ─▶ client 2                                      ├─▶ client 2
+         └─ compress ─▶ client 1,000                                  └─▶ client 1,000
+
+1,000 compressions per message               1 compression per message
+1,000 compression contexts in memory         1 shared context per channel
+```
+
+Everyone on a channel sees the same messages, so tinywire encodes each one
+once and hands the same bytes to every subscriber. Three things make those
+bytes small:
+
+```js
+hub.publish('room:42', { author: 'ada', text: 'hello',       ts: 1700000000000 });
+hub.publish('room:42', { author: 'ada', text: 'hello again', ts: 1700000000950 });
+```
+
+1. **Field names travel once.** The first message describes its structure
+   (`author`, `text`, `ts`); the second one carries only values.
+2. **Values are sent as changes.** `ts` goes out as `+950` instead of thirteen
+   digits, and `'ada'` as a one-byte reference to the last time it was sent.
+3. **What is left goes through one zstd stream per channel**, which remembers
+   earlier messages and starts from a dictionary learned from your own traffic.
+
+Someone who joins later first receives a catch-up packet of a few kilobytes,
+and the stream restarts from a short history that all subscribers share, so
+everybody keeps receiving identical bytes.
 
 ## Use
 
