@@ -42,6 +42,7 @@ jobs:
   browsers:
     runs-on: ubuntu-latest
     container: mcr.microsoft.com/playwright:v1.49.0-noble
+    env: { HOME: /root } # Firefox refuses to start when $HOME belongs to another user
     defaults:
       run: { working-directory: js }
     steps:
