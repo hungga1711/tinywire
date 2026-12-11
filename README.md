@@ -1,10 +1,39 @@
-# tinywire
+<h1 align="center">tinywire</h1>
 
-**Compress WebSocket broadcasts once per channel, not once per connection.**
+<p align="center"><b>Compress WebSocket broadcasts once per channel, not once per connection.</b></p>
+
+<p align="center">
+  <a href="https://github.com/hungga1711/tinywire/actions/workflows/ci.yml"><img src="https://github.com/hungga1711/tinywire/actions/workflows/ci.yml/badge.svg" alt="ci"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license"></a>
+</p>
+
+<table align="center">
+  <tr>
+    <td align="center"><h1>6×</h1><b>more messages per second</b><br><sub>1,500 vs 250</sub></td>
+    <td align="center"><h1>6×</h1><b>less server memory</b><br><sub>232 MB vs 1.4 GB, 5,000 connections</sub></td>
+    <td align="center"><h1>19×</h1><b>faster to decode</b><br><sub>2.3 µs vs 44.6 µs per message</sub></td>
+    <td align="center"><h1>26%</h1><b>fewer bytes</b><br><sub>78 vs 105 per message</sub></td>
+  </tr>
+</table>
+
+<p align="center"><sub>Against <code>ws</code> with permessage-deflate, on one CPU core, with real chat messages. 6× fewer bytes than plain JSON.</sub></p>
+
+```sh
+npm install tinywire
+```
+
+```js
+const hub = new Hub();
+hub.subscribe('room:42', ws);                           // any WebSocket
+hub.publish('room:42', { author: 'ada', text: 'hello' }); // any JSON-like object
+```
+
+No schema, no native build, works with the WebSocket library you already use,
+in Node.js and browsers.
 
 ![Node.js server memory as connections grow](docs/memory.svg)
 
-Broadcasting real chat messages to 1,000 connections from one CPU core:
+Broadcasting to 1,000 connections from one CPU core:
 
 | | `ws` | `ws` + permessage-deflate | **`ws` + tinywire** |
 |---|---:|---:|---:|
@@ -13,7 +42,6 @@ Broadcasting real chat messages to 1,000 connections from one CPU core:
 | Server memory, 1,000 connections | 107 MB | 609–767 MB | **188 MB** |
 | Server memory, 5,000 connections | 157 MB | 1,419–1,524 MB | **232 MB** |
 
-**6x the throughput of permessage-deflate, 3–6x less memory, 26% fewer bytes.**
 Every decoded message was checked against the original. [All benchmarks →](docs/benchmarks.md)
 
 ## How
@@ -27,15 +55,10 @@ and sends the same bytes to everyone.
   somebody joins, so a newcomer downloads a few kilobytes, not the stream.
 - **A dictionary learned from your own traffic**, so new channels start warm.
 
-## Install
-
-```sh
-npm install tinywire
-```
+## Use
 
 Node.js 18+ and browsers. WebAssembly inside, nothing to compile.
 
-## Use
 
 Server, with [`ws`](https://github.com/websockets/ws):
 
