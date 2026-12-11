@@ -1,0 +1,16 @@
+{"bytes":426,"bytes_per_msg":426,"dec_us":14,"enc_us":7,"errors":0,"mode":"json","n":1,"src":"irc"}
+{"bytes":304,"bytes_per_msg":304,"dec_us":18,"enc_us":678,"errors":0,"mode":"zstd per message","n":1,"src":"irc"}
+{"bytes":301,"bytes_per_msg":301,"dec_us":19,"enc_us":125,"errors":0,"mode":"zstd stream","n":1,"src":"irc"}
+{"bytes":335,"bytes_per_msg":335,"catchup_bytes_avg":17,"dec_us":26,"enc_us":214,"errors":0,"join_errors":0,"joins":0,"mode":"tinywire","n":1,"src":"irc"}
+{"bytes":468845,"bytes_per_msg":468.845,"dec_us":5.574,"enc_us":6.813,"errors":0,"mode":"json","n":1000,"src":"irc"}
+{"bytes":328314,"bytes_per_msg":328.314,"dec_us":7.663,"enc_us":19.529,"errors":0,"mode":"zstd per message","n":1000,"src":"irc"}
+{"bytes":90117,"bytes_per_msg":90.117,"dec_us":17.761,"enc_us":10.285,"errors":0,"mode":"zstd stream","n":1000,"src":"irc"}
+{"bytes":61099,"bytes_per_msg":61.099,"catchup_bytes_avg":17,"dec_us":3.157,"enc_us":6.546,"errors":0,"join_errors":0,"joins":0,"mode":"tinywire","n":1000,"src":"irc"}
+{"bytes":46569886,"bytes_per_msg":465.69886,"dec_us":4.99933,"enc_us":4.66976,"errors":0,"mode":"json","n":100000,"src":"irc"}
+{"bytes":32562945,"bytes_per_msg":325.62945,"dec_us":6.85023,"enc_us":10.39028,"errors":0,"mode":"zstd per message","n":100000,"src":"irc"}
+{"bytes":8591245,"bytes_per_msg":85.91245,"dec_us":5.88369,"enc_us":8.07112,"errors":0,"mode":"zstd stream","n":100000,"src":"irc"}
+{"bytes":5539942,"bytes_per_msg":55.39942,"catchup_bytes_avg":3968.45,"dec_us":2.46072,"enc_us":6.17568,"errors":0,"join_errors":0,"joins":99,"mode":"tinywire","n":100000,"src":"irc"}
+{"bytes":105199688,"bytes_per_msg":465.7285131174684,"dec_us":4.84220522219566,"enc_us":4.303406203238859,"errors":0,"mode":"json","n":225882,"src":"irc"}
+{"bytes":73540240,"bytes_per_msg":325.5692795353326,"dec_us":6.757997538537821,"enc_us":10.415730337078651,"errors":0,"mode":"zstd per message","n":225882,"src":"irc"}
+{"bytes":19382334,"bytes_per_msg":85.8073418864717,"dec_us":5.605926988427586,"enc_us":8.15223877953976,"errors":0,"mode":"zstd stream","n":225882,"src":"irc"}
+{"bytes":12441123,"bytes_per_msg":55.07797434058491,"catchup_bytes_avg":3979.008849557522,"dec_us":2.511271371778185,"enc_us":6.131524424256913,"errors":0,"join_errors":0,"joins":225,"mode":"tinywire","n":225882,"src":"irc"}

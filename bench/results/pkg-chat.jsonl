@@ -1,0 +1,16 @@
+{"bytes":480,"bytes_per_msg":480,"dec_us":11,"enc_us":3,"errors":0,"mode":"json","n":1,"src":"chat"}
+{"bytes":336,"bytes_per_msg":336,"dec_us":20,"enc_us":687,"errors":0,"mode":"zstd per message","n":1,"src":"chat"}
+{"bytes":336,"bytes_per_msg":336,"dec_us":14,"enc_us":121,"errors":0,"mode":"zstd stream","n":1,"src":"chat"}
+{"bytes":373,"bytes_per_msg":373,"catchup_bytes_avg":17,"dec_us":16,"enc_us":213,"errors":0,"join_errors":0,"joins":0,"mode":"tinywire","n":1,"src":"chat"}
+{"bytes":497815,"bytes_per_msg":497.815,"dec_us":3.85,"enc_us":3.386,"errors":0,"mode":"json","n":1000,"src":"chat"}
+{"bytes":338969,"bytes_per_msg":338.969,"dec_us":7.19,"enc_us":9.823,"errors":0,"mode":"zstd per message","n":1000,"src":"chat"}
+{"bytes":84491,"bytes_per_msg":84.491,"dec_us":6.069,"enc_us":8.243,"errors":0,"mode":"zstd stream","n":1000,"src":"chat"}
+{"bytes":57541,"bytes_per_msg":57.541,"catchup_bytes_avg":17,"dec_us":2.442,"enc_us":5.39,"errors":0,"join_errors":0,"joins":0,"mode":"tinywire","n":1000,"src":"chat"}
+{"bytes":50075693,"bytes_per_msg":500.75693,"dec_us":4.54507,"enc_us":3.9105,"errors":0,"mode":"json","n":100000,"src":"chat"}
+{"bytes":34071989,"bytes_per_msg":340.71989,"dec_us":6.75539,"enc_us":9.08823,"errors":0,"mode":"zstd per message","n":100000,"src":"chat"}
+{"bytes":8057784,"bytes_per_msg":80.57784,"dec_us":5.79277,"enc_us":7.73941,"errors":0,"mode":"zstd stream","n":100000,"src":"chat"}
+{"bytes":5281700,"bytes_per_msg":52.817,"catchup_bytes_avg":3174.18,"dec_us":2.43156,"enc_us":5.65584,"errors":0,"join_errors":0,"joins":99,"mode":"tinywire","n":100000,"src":"chat"}
+{"bytes":5025419017,"bytes_per_msg":502.5419017,"dec_us":4.2346608,"enc_us":3.7502826,"errors":0,"mode":"json","n":10000000,"src":"chat"}
+{"bytes":3418566929,"bytes_per_msg":341.8566929,"dec_us":6.4380143,"enc_us":8.6960586,"errors":0,"mode":"zstd per message","n":10000000,"src":"chat"}
+{"bytes":805967305,"bytes_per_msg":80.5967305,"dec_us":5.3529922,"enc_us":7.6132698,"errors":0,"mode":"zstd stream","n":10000000,"src":"chat"}
+{"bytes":526245703,"bytes_per_msg":52.6245703,"catchup_bytes_avg":3196.4634,"dec_us":2.3388189,"enc_us":5.4924022,"errors":0,"join_errors":0,"joins":9999,"mode":"tinywire","n":10000000,"src":"chat"}

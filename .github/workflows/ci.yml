@@ -1,0 +1,50 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: '1.24' }
+      - run: sudo apt-get update && sudo apt-get install -y libzstd-dev zlib1g-dev
+      - run: go vet ./... && go test ./...
+      - run: go test -run '^$' -fuzz FuzzDecode -fuzztime 30s .
+
+  js:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix: { node: [18, 20, 22, 24] }
+    defaults:
+      run: { working-directory: js }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '${{ matrix.node }}' }
+      - run: npm ci && npm test
+
+  interop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: '1.24' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update && sudo apt-get install -y libzstd-dev zlib1g-dev
+      - run: cd js && npm ci
+      - name: Go hub, JavaScript receiver
+        run: go run ./bench/cmd/interop gen /tmp/go.json && node js/test/interop.mjs check /tmp/go.json
+      - name: JavaScript hub, Go receiver
+        run: node js/test/interop.mjs gen /tmp/js.json && go run ./bench/cmd/interop check /tmp/js.json
+
+  browsers:
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.49.0-noble
+    defaults:
+      run: { working-directory: js }
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci && npm i --no-save playwright@1.49.0
+      - run: node test/browser.mjs

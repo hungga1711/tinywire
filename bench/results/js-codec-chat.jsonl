@@ -1,0 +1,20 @@
+{"mode":"json","messages":1,"bytes":480,"bytes_per_msg":480,"enc_us":24.208,"dec_us":8.5,"errors":0}
+{"mode":"deflate per message","messages":1,"bytes":317,"bytes_per_msg":317,"enc_us":265.709,"dec_us":48.334,"errors":0}
+{"mode":"deflate stream","messages":1,"bytes":317,"bytes_per_msg":317,"enc_us":996.542,"dec_us":122.041,"errors":0}
+{"mode":"zstd stream","messages":1,"bytes":335,"bytes_per_msg":335,"enc_us":389.916,"dec_us":122.583,"errors":0}
+{"mode":"tinywire","messages":1,"bytes":371,"bytes_per_msg":371,"enc_us":2691.167,"dec_us":2243.708,"errors":0}
+{"mode":"json","messages":1000,"bytes":497815,"bytes_per_msg":497.815,"enc_us":2.587792,"dec_us":1.485415,"errors":0}
+{"mode":"deflate per message","messages":1000,"bytes":321581,"bytes_per_msg":321.581,"enc_us":37.794917,"dec_us":16.967458999999998,"errors":0}
+{"mode":"deflate stream","messages":1000,"bytes":88785,"bytes_per_msg":88.785,"enc_us":73.541667,"dec_us":48.256082,"errors":0}
+{"mode":"zstd stream","messages":1000,"bytes":84494,"bytes_per_msg":84.494,"enc_us":50.296417,"dec_us":48.228916,"errors":0}
+{"mode":"tinywire","messages":1000,"bytes":57309,"bytes_per_msg":57.309,"enc_us":39.334625,"dec_us":25.126958,"errors":0}
+{"mode":"json","messages":100000,"bytes":50075693,"bytes_per_msg":500.75693,"enc_us":0.9067261900000001,"dec_us":1.08111533,"errors":0}
+{"mode":"deflate per message","messages":100000,"bytes":32362644,"bytes_per_msg":323.62644,"enc_us":15.44848721,"dec_us":5.3652833200000005,"errors":0}
+{"mode":"deflate stream","messages":100000,"bytes":8756289,"bytes_per_msg":87.56289,"enc_us":54.79547546,"dec_us":44.99051875,"errors":0}
+{"mode":"zstd stream","messages":100000,"bytes":8060736,"bytes_per_msg":80.60736,"enc_us":47.24299837,"dec_us":45.16595278,"errors":0}
+{"mode":"tinywire","messages":100000,"bytes":5286318,"bytes_per_msg":52.86318,"enc_us":7.24596125,"dec_us":2.6340046000000004,"errors":0}
+{"mode":"json","messages":1000000,"bytes":501541315,"bytes_per_msg":501.541315,"enc_us":0.803834196,"dec_us":1.053132897,"errors":0}
+{"mode":"deflate per message","messages":1000000,"bytes":324142457,"bytes_per_msg":324.142457,"enc_us":14.834412194,"dec_us":5.043860211,"errors":0}
+{"mode":"deflate stream","messages":1000000,"bytes":87497468,"bytes_per_msg":87.497468,"enc_us":54.03919241,"dec_us":45.200424700999996,"errors":0}
+{"mode":"zstd stream","messages":1000000,"bytes":80591377,"bytes_per_msg":80.591377,"enc_us":47.419741165,"dec_us":45.166404696,"errors":0}
+{"mode":"tinywire","messages":1000000,"bytes":52696643,"bytes_per_msg":52.696643,"enc_us":6.314665429,"dec_us":2.1304853169999998,"errors":0}

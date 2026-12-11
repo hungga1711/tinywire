@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+bench/bin/
+bench/data/
+js/wasm/zstd/
+js/wasm/*.wasm
+bench/results/*.log
+js/README.md
+js/LICENSE
+js/docs/

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="860" height="420" role="img" aria-label="Node.js server memory as connections grow: tinywire stays next to no compression, permessage-deflate grows with every connection">
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:12px;fill:#666}
+.t{font-size:15px;font-weight:600;fill:#191919}.l{fill:#191919}
+.bg{fill:#fff}.g{stroke:#e7e7e7;stroke-width:1}.ax{stroke:#c2c2c2;stroke-width:1}
+.ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.dot{stroke:#fff;stroke-width:2}
+.s0{stroke:#8a8a8a}.s1{stroke:#257de0}.s2{stroke:#f47230}
+.f0{fill:#8a8a8a}.f1{fill:#257de0}.f2{fill:#f47230}
+@media (prefers-color-scheme:dark){text{fill:#9c9c9c}.t,.l{fill:#efefef}.bg{fill:#191919}.g{stroke:#303030}
+.ax{stroke:#474747}.dot{stroke:#191919}.s0{stroke:#7d7d7d}.s1{stroke:#338ced}.s2{stroke:#e76624}
+.f0{fill:#7d7d7d}.f1{fill:#338ced}.f2{fill:#e76624}}
+</style>
+<rect class="bg" width="860" height="420"/>
+<text class="t" x="24" y="30">Node.js server memory as connections grow</text>
+<text x="24" y="50">MB of server memory (RSS) · ws 8 on Node 24 · 1 CPU · 500 messages/s · channels = connections / 5</text>
+<line class="ln s1" x1="24" y1="70" x2="42" y2="70"/><text class="l" x="48" y="74">tinywire</text>
+<line class="ln s0" x1="126.8" y1="70" x2="144.8" y2="70"/><text class="l" x="150.8" y="74">ws, no compression</text>
+<line class="ln s2" x1="295.6" y1="70" x2="313.6" y2="70"/><text class="l" x="319.6" y="74">ws + permessage-deflate</text>
+<line class="ax" x1="64" y1="360.0" x2="560" y2="360.0"/><text x="56" y="364.0" text-anchor="end">0</text>
+<line class="g" x1="64" y1="294.0" x2="560" y2="294.0"/><text x="56" y="298.0" text-anchor="end">400</text>
+<line class="g" x1="64" y1="228.0" x2="560" y2="228.0"/><text x="56" y="232.0" text-anchor="end">800</text>
+<line class="g" x1="64" y1="162.0" x2="560" y2="162.0"/><text x="56" y="166.0" text-anchor="end">1,200</text>
+<line class="g" x1="64" y1="96.0" x2="560" y2="96.0"/><text x="56" y="100.0" text-anchor="end">1,600</text>
+<text x="163.2" y="378" text-anchor="middle">1,000</text>
+<text x="312.0" y="378" text-anchor="middle">2,500</text>
+<text x="560.0" y="378" text-anchor="middle">5,000</text>
+<text x="312.0" y="398" text-anchor="middle">connections</text>
+<polyline class="ln s2" points="163.2,246.4 312.0,210.9 560.0,117.2"/>
+<circle class="dot f2" cx="163.2" cy="246.4" r="4"><title>ws + permessage-deflate: 688 MB at 1,000 connections</title></circle>
+<circle class="dot f2" cx="312.0" cy="210.9" r="4"><title>ws + permessage-deflate: 904 MB at 2,500 connections</title></circle>
+<circle class="dot f2" cx="560.0" cy="117.2" r="4"><title>ws + permessage-deflate: 1,471 MB at 5,000 connections</title></circle>
+<polyline class="ln s0" points="163.2,342.3 312.0,339.6 560.0,334.1"/>
+<circle class="dot f0" cx="163.2" cy="342.3" r="4"><title>ws, no compression: 107 MB at 1,000 connections</title></circle>
+<circle class="dot f0" cx="312.0" cy="339.6" r="4"><title>ws, no compression: 123 MB at 2,500 connections</title></circle>
+<circle class="dot f0" cx="560.0" cy="334.1" r="4"><title>ws, no compression: 157 MB at 5,000 connections</title></circle>
+<polyline class="ln s1" points="163.2,329.0 312.0,326.1 560.0,321.7"/>
+<circle class="dot f1" cx="163.2" cy="329.0" r="4"><title>tinywire: 188 MB at 1,000 connections</title></circle>
+<circle class="dot f1" cx="312.0" cy="326.1" r="4"><title>tinywire: 205 MB at 2,500 connections</title></circle>
+<circle class="dot f1" cx="560.0" cy="321.7" r="4"><title>tinywire: 232 MB at 5,000 connections</title></circle>
+<text class="l" x="572" y="121.2">ws + permessage-deflate · 1,471 MB</text>
+<text class="l" x="572" y="318.7">tinywire · 232 MB</text>
+<text class="l" x="572" y="347.1">ws, no compression · 157 MB</text>
+</svg>

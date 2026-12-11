@@ -1,0 +1,16 @@
+{"bytes":166,"bytes_per_msg":166,"dec_us":12,"enc_us":5,"errors":0,"mode":"json","n":1,"src":"trades"}
+{"bytes":123,"bytes_per_msg":123,"dec_us":19,"enc_us":683,"errors":0,"mode":"zstd per message","n":1,"src":"trades"}
+{"bytes":123,"bytes_per_msg":123,"dec_us":16,"enc_us":64,"errors":0,"mode":"zstd stream","n":1,"src":"trades"}
+{"bytes":132,"bytes_per_msg":132,"catchup_bytes_avg":17,"dec_us":15,"enc_us":140,"errors":0,"join_errors":0,"joins":0,"mode":"tinywire","n":1,"src":"trades"}
+{"bytes":166352,"bytes_per_msg":166.352,"dec_us":3.993,"enc_us":3.823,"errors":0,"mode":"json","n":1000,"src":"trades"}
+{"bytes":124681,"bytes_per_msg":124.681,"dec_us":5.487,"enc_us":8.029,"errors":0,"mode":"zstd per message","n":1000,"src":"trades"}
+{"bytes":30750,"bytes_per_msg":30.75,"dec_us":6.636,"enc_us":5.748,"errors":0,"mode":"zstd stream","n":1000,"src":"trades"}
+{"bytes":24943,"bytes_per_msg":24.943,"catchup_bytes_avg":17,"dec_us":24.125,"enc_us":3.428,"errors":0,"join_errors":0,"joins":0,"mode":"tinywire","n":1000,"src":"trades"}
+{"bytes":16645729,"bytes_per_msg":166.45729,"dec_us":3.25867,"enc_us":2.60265,"errors":0,"mode":"json","n":100000,"src":"trades"}
+{"bytes":12441828,"bytes_per_msg":124.41828,"dec_us":5.15877,"enc_us":7.3479,"errors":0,"mode":"zstd per message","n":100000,"src":"trades"}
+{"bytes":3023439,"bytes_per_msg":30.23439,"dec_us":5.50642,"enc_us":4.77297,"errors":0,"mode":"zstd stream","n":100000,"src":"trades"}
+{"bytes":2270500,"bytes_per_msg":22.705,"catchup_bytes_avg":1546.03,"dec_us":2.01428,"enc_us":4.98385,"errors":0,"join_errors":0,"joins":99,"mode":"tinywire","n":100000,"src":"trades"}
+{"bytes":166511042,"bytes_per_msg":166.511042,"dec_us":3.000529,"enc_us":2.401896,"errors":0,"mode":"json","n":1000000,"src":"trades"}
+{"bytes":124628502,"bytes_per_msg":124.628502,"dec_us":4.882619,"enc_us":6.315569,"errors":0,"mode":"zstd per message","n":1000000,"src":"trades"}
+{"bytes":29934018,"bytes_per_msg":29.934018,"dec_us":3.858585,"enc_us":4.529168,"errors":0,"mode":"zstd stream","n":1000000,"src":"trades"}
+{"bytes":22505720,"bytes_per_msg":22.50572,"catchup_bytes_avg":1543.576,"dec_us":1.343633,"enc_us":4.206483,"errors":0,"join_errors":0,"joins":999,"mode":"tinywire","n":1000000,"src":"trades"}

@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Receiver in a browser. Serve this folder's parent and open the page while example/server.mjs runs. -->
+<meta charset="utf-8">
+<title>tinywire browser receiver</title>
+<pre id="out"></pre>
+<script type="module">
+  import { Receiver } from '../src/receiver.js';
+  const rx = new Receiver();
+  const ws = new WebSocket("ws://localhost:8080/?dict=" + rx.dictId);
+  ws.binaryType = 'arraybuffer';
+  ws.onmessage = (m) => {
+    const ev = rx.decode(m.data);
+    if (ev) document.getElementById('out').textContent += `${ev.channel} ${m.data.byteLength} bytes ${JSON.stringify(ev.data)}\n`;
+  };
+</script>
