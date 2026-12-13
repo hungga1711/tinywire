@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 220" width="840" height="220" role="img" aria-label="Server RAM: WebSocket (default) 106 MB, ws + permessage-deflate 448 MB, ws + JSON + zstd 843 MB, ws + tinywire 159 MB">
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:13px;fill:#666}
+.card{fill:#fff;stroke:rgba(11,11,11,.1)}.title{font-size:15px;font-weight:600;fill:#191919}.ink{fill:#191919}.strong{font-weight:600}
+.axis{stroke:#c2c2c2}
+.s0{stroke:#8a8a8a;fill:#8a8a8a}.s1{stroke:#257de0;fill:#257de0}.s2{stroke:#f47230;fill:#f47230}.s3{stroke:#00b894;fill:#00b894}
+.bar{stroke:none}
+@media (prefers-color-scheme:dark){text{fill:#9c9c9c}.card{fill:#191919;stroke:rgba(255,255,255,.1)}.title,.ink{fill:#efefef}
+.axis{stroke:#474747}
+.s0{stroke:#7d7d7d;fill:#7d7d7d}.s1{stroke:#338ced;fill:#338ced}.s2{stroke:#e76624;fill:#e76624}.s3{stroke:#00a888;fill:#00a888}
+}
+</style>
+<rect class="card" x=".5" y=".5" width="839" height="219" rx="12"/>
+<text class="title" x="32" y="40">Server RAM</text><text x="32" y="60">MB of resident memory; 1,000 connections at 250 messages per second, the highest rate all four keep up with</text>
+<text class="ink" x="32" y="93">WebSocket (default)</text><path class="bar s0" d="M220,78h43.8a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-43.8z"><title>WebSocket (default): 106 MB</title></path><text class="ink" x="277.8" y="93">106 MB</text>
+<text class="ink" x="32" y="125">ws + permessage-deflate</text><path class="bar s2" d="M220,110h198.1a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-198.1z"><title>ws + permessage-deflate: 448 MB</title></path><text class="ink" x="432.1" y="125">448 MB</text>
+<text class="ink" x="32" y="157">ws + JSON + zstd</text><path class="bar s3" d="M220,142h376.0a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-376.0z"><title>ws + JSON + zstd: 843 MB</title></path><text class="ink" x="610.0" y="157">843 MB</text>
+<text class="ink strong" x="32" y="189">ws + tinywire</text><path class="bar s1" d="M220,174h67.8a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-67.8z"><title>ws + tinywire: 159 MB</title></path><text class="ink strong" x="301.8" y="189">159 MB  ·  3× less than permessage-deflate</text>
+<line class="axis" x1="220" y1="72" x2="220" y2="200"/>
+</svg>

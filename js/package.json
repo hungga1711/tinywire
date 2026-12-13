@@ -1,6 +1,6 @@
 {
   "name": "tinywire",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Tiny frames on the wire for WebSocket broadcasting: compress once per channel, not once per connection",
   "type": "module",
   "main": "./src/index.js",

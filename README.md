@@ -36,13 +36,17 @@ WebSocket library you already use, in Node.js and browsers.
 
 ![Bytes per message: WebSocket default, permessage-deflate, JSON + zstd, tinywire](docs/bytes.svg)
 
+![Server CPU: WebSocket default, permessage-deflate, JSON + zstd, tinywire](docs/cpu.svg)
+
+![Server RAM: WebSocket default, permessage-deflate, JSON + zstd, tinywire](docs/ram.svg)
+
 Broadcasting to 1,000 connections from one CPU core. "JSON + zstd" keeps one
 zstd stream per connection, the way permessage-deflate keeps one deflate stream.
 
-![Server memory as connections grow](docs/memory.svg)
+![Server RAM with 1,000, 2,500 and 5,000 connections](docs/memory.svg)
 
-JSON + zstd ran out of its 2 GB at 500 messages per second, so it has one
-point. Every decoded message was checked against the original.
+JSON + zstd is not in this last figure: at 500 messages per second it fell
+behind and ran out of its 2 GB. Every decoded message was checked against the original.
 [All benchmarks →](docs/benchmarks.md)
 
 ## How it works

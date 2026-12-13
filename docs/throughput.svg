@@ -2,13 +2,13 @@
 <style>
 text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:13px;fill:#666}
 .card{fill:#fff;stroke:rgba(11,11,11,.1)}.title{font-size:15px;font-weight:600;fill:#191919}.ink{fill:#191919}.strong{font-weight:600}
-.grid{stroke:#e7e7e7}.axis{stroke:#c2c2c2}
+.axis{stroke:#c2c2c2}
 .s0{stroke:#8a8a8a;fill:#8a8a8a}.s1{stroke:#257de0;fill:#257de0}.s2{stroke:#f47230;fill:#f47230}.s3{stroke:#00b894;fill:#00b894}
-.line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.dot{stroke:#fff;stroke-width:2}.bar{stroke:none}
+.bar{stroke:none}
 @media (prefers-color-scheme:dark){text{fill:#9c9c9c}.card{fill:#191919;stroke:rgba(255,255,255,.1)}.title,.ink{fill:#efefef}
-.grid{stroke:#303030}.axis{stroke:#474747}
+.axis{stroke:#474747}
 .s0{stroke:#7d7d7d;fill:#7d7d7d}.s1{stroke:#338ced;fill:#338ced}.s2{stroke:#e76624;fill:#e76624}.s3{stroke:#00a888;fill:#00a888}
-.line{fill:none}.dot{stroke:#191919}.bar{stroke:none}}
+}
 </style>
 <rect class="card" x=".5" y=".5" width="839" height="219" rx="12"/>
 <text class="title" x="32" y="40">Messages per second</text><text x="32" y="60">Highest rate delivered to 1,000 connections from one CPU core, p99 under 50 ms</text>
