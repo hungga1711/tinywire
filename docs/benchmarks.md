@@ -14,22 +14,25 @@ messages with the originals: zero mismatches.
 
 200 channels, each connection in 5–20 of them, 10 new connections per second.
 
-| | `ws`, no compression | `ws` + permessage-deflate | `ws` + permessage-deflate, no context takeover | **`ws` + tinywire** |
-|---|---:|---:|---:|---:|
-| Highest passing rate (messages/s) | 2,000 | 250 | 250 | **1,500** |
-| Bytes per delivered message | 503 | 105 | 333 | **78** |
-| Server memory | 106–129 MB | 432–767 MB | 437–725 MB | **159–202 MB** |
-| Server CPU per delivered message | 4.9 µs | 28–47 µs | 28–39 µs | **5.7 µs** |
+| | `ws`, no compression | `ws` + permessage-deflate | `ws` + permessage-deflate, no context takeover | `ws` + JSON + zstd | **`ws` + tinywire** |
+|---|---:|---:|---:|---:|---:|
+| Highest passing rate (messages/s) | 2,000 | 250 | 250 | 250 | **1,500** |
+| Bytes per delivered message | 503 | 105 | 333 | 92 | **78** |
+| Server memory | 106–129 MB | 432–767 MB | 437–725 MB | 759–843 MB | **159–202 MB** |
+| Server CPU per delivered message | 4.9 µs | 28–47 µs | 28–39 µs | 36–63 µs | **5.7 µs** |
 
 A rate passes when every subscriber receives every message with p99 latency
 under 50 ms. Bytes are what the server wrote to its sockets, WebSocket framing
 included, per delivered message, at 250 messages per second, the highest rate
 permessage-deflate passed. The `tinywire` figure includes everything new
 connections download; over a longer run at 500 messages per second it was 70.
+"JSON + zstd" is one zstd stream per connection (Node's `zlib`, level 6, 256 KB
+window) driven the way `ws` drives permessage-deflate; at 500 messages per
+second it fell behind and ran out of its 2 GB.
 
 ### Memory as connections grow
 
-Channels = connections / 5, 500 messages per second. This is the chart in the README.
+Channels = connections / 5, 500 messages per second. This is the memory chart in the README.
 
 | Connections | `ws`, no compression | `ws` + permessage-deflate | **`ws` + tinywire** |
 |---:|---:|---:|---:|
@@ -125,7 +128,7 @@ other three.
 
 ```sh
 cd bench
-./all.sh                     # about an hour; writes results/*.jsonl and docs/chart.svg
+./all.sh                     # about an hour; writes results/*.jsonl and docs/*.svg
 ./node.sh results/x.jsonl "plain deflate tinywire" 1000 "250,500:20,1000,2000"   # one Node.js run
 ./go.sh results/y.jsonl < go.cfg                                                # the Go runs
 ```

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 612" width="840" height="612" role="img" aria-label="Bytes, encode time and decode time per message for JSON, JSON + deflate stream, JSON + zstd stream, tinywire">
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:13px;fill:#666}
+.card{fill:#fff;stroke:rgba(11,11,11,.1)}.title{font-size:15px;font-weight:600;fill:#191919}.ink{fill:#191919}.strong{font-weight:600}
+.grid{stroke:#e7e7e7}.axis{stroke:#c2c2c2}
+.s0{stroke:#8a8a8a;fill:#8a8a8a}.s1{stroke:#257de0;fill:#257de0}.s2{stroke:#f47230;fill:#f47230}.s3{stroke:#00b894;fill:#00b894}
+.line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.dot{stroke:#fff;stroke-width:2}.bar{stroke:none}
+@media (prefers-color-scheme:dark){text{fill:#9c9c9c}.card{fill:#191919;stroke:rgba(255,255,255,.1)}.title,.ink{fill:#efefef}
+.grid{stroke:#303030}.axis{stroke:#474747}
+.s0{stroke:#7d7d7d;fill:#7d7d7d}.s1{stroke:#338ced;fill:#338ced}.s2{stroke:#e76624;fill:#e76624}.s3{stroke:#00a888;fill:#00a888}
+.line{fill:none}.dot{stroke:#191919}.bar{stroke:none}}
+</style>
+<rect class="card" x=".5" y=".5" width="839" height="611" rx="12"/>
+<text class="title" x="32" y="40">Bytes per message</text><text x="32" y="60">225,882 real chat messages on one stream, Node.js</text>
+<text class="ink" x="32" y="93">JSON</text><path class="bar s0" d="M220,78h376.0a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-376.0z"><title>JSON: 466 bytes</title></path><text class="ink" x="610.0" y="93">466 bytes</text>
+<text class="ink" x="32" y="125">JSON + deflate stream</text><path class="bar s2" d="M220,110h64.4a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-64.4z"><title>JSON + deflate stream: 83.7 bytes</title></path><text class="ink" x="298.4" y="125">83.7 bytes</text>
+<text class="ink" x="32" y="157">JSON + zstd stream</text><path class="bar s3" d="M220,142h66.1a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-66.1z"><title>JSON + zstd stream: 85.9 bytes</title></path><text class="ink" x="300.1" y="157">85.9 bytes</text>
+<text class="ink strong" x="32" y="189">tinywire</text><path class="bar s1" d="M220,174h41.0a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-41.0z"><title>tinywire: 55.1 bytes</title></path><text class="ink strong" x="275.0" y="189">55.1 bytes</text>
+<line class="axis" x1="220" y1="72" x2="220" y2="200"/>
+<text class="title" x="32" y="236">Time to encode a message</text><text x="32" y="256">Microseconds on the server</text>
+<text class="ink" x="32" y="289">JSON</text><path class="bar s0" d="M220,274h1.9a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-1.9z"><title>JSON: 0.8 µs</title></path><text class="ink" x="235.9" y="289">0.8 µs</text>
+<text class="ink" x="32" y="321">JSON + deflate stream</text><path class="bar s2" d="M220,306h376.0a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-376.0z"><title>JSON + deflate stream: 53.8 µs</title></path><text class="ink" x="610.0" y="321">53.8 µs</text>
+<text class="ink" x="32" y="353">JSON + zstd stream</text><path class="bar s3" d="M220,338h330.3a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-330.3z"><title>JSON + zstd stream: 47.3 µs</title></path><text class="ink" x="564.3" y="353">47.3 µs</text>
+<text class="ink strong" x="32" y="385">tinywire</text><path class="bar s1" d="M220,370h41.7a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-41.7z"><title>tinywire: 6.5 µs</title></path><text class="ink strong" x="275.7" y="385">6.5 µs</text>
+<line class="axis" x1="220" y1="268" x2="220" y2="396"/>
+<text class="title" x="32" y="432">Time to decode a message</text><text x="32" y="452">Microseconds on the client</text>
+<text class="ink" x="32" y="485">JSON</text><path class="bar s0" d="M220,470h5.5a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-5.5z"><title>JSON: 1.1 µs</title></path><text class="ink" x="239.5" y="485">1.1 µs</text>
+<text class="ink" x="32" y="517">JSON + deflate stream</text><path class="bar s2" d="M220,502h376.0a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-376.0z"><title>JSON + deflate stream: 44.6 µs</title></path><text class="ink" x="610.0" y="517">44.6 µs</text>
+<text class="ink" x="32" y="549">JSON + zstd stream</text><path class="bar s3" d="M220,534h375.2a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-375.2z"><title>JSON + zstd stream: 44.5 µs</title></path><text class="ink" x="609.2" y="549">44.5 µs</text>
+<text class="ink strong" x="32" y="581">tinywire</text><path class="bar s1" d="M220,566h16.0a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-16.0z"><title>tinywire: 2.3 µs</title></path><text class="ink strong" x="250.0" y="581">2.3 µs  ·  19× faster than deflate</text>
+<line class="axis" x1="220" y1="464" x2="220" y2="592"/>
+</svg>

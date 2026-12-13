@@ -2,7 +2,7 @@
 # Every measurement behind the README. Takes about an hour.
 cd "$(dirname "$0")"
 MODES="plain deflate0 deflate tinywire"
-./node.sh results/js-fan-1000.jsonl "$MODES" 1000 "100,250,500:20,1000,1500,2000,3000,4000"
+./node.sh results/js-fan-1000.jsonl "$MODES zstd" 1000 "100,250,500:20,1000,1500,2000,3000,4000"
 CHANNELS=500  ./node.sh results/js-fan-2500.jsonl "$MODES" 2500 "500:10"
 CHANNELS=1000 ./node.sh results/js-fan-5000.jsonl "$MODES" 5000 "500:10"
 for s in irc trades chat; do

@@ -1,6 +1,6 @@
 {
   "name": "tinywire",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Tiny frames on the wire for WebSocket broadcasting: compress once per channel, not once per connection",
   "type": "module",
   "main": "./src/index.js",
@@ -31,7 +31,7 @@
     "test": "node --test test/*.test.js",
     "bench": "node bench/codec.mjs",
     "bench:fanout": "node bench/fanout.mjs",
-    "prepack": "cp ../README.md ../LICENSE . && mkdir -p docs && cp ../docs/chart.svg docs/"
+    "prepack": "cp ../README.md ../LICENSE . && mkdir -p docs && cp ../docs/*.svg docs/"
   },
   "keywords": [
     "websocket",

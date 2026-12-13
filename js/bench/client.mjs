@@ -2,6 +2,7 @@
 // connections; a subset decodes every message and compares it with the
 // expected event.
 import { fork } from 'node:child_process';
+import zlib from 'node:zlib';
 import { WebSocket } from 'ws';
 import assert from 'node:assert/strict';
 import { Receiver } from '../src/index.js';
@@ -16,6 +17,20 @@ const JOINRATE = +(process.env.JOINRATE || 10);
 
 if (process.send) worker(); else main();
 
+// One zstd stream per connection: each frame is flushed, so it decodes to one JSON text.
+function zstdReader(fail) {
+  const z = zlib.createZstdDecompress();
+  const chunks = [];
+  z.on('data', (c) => chunks.push(c));
+  z.on('error', (e) => fail(e.message));
+  return (frame, done) => {
+    z.write(frame);
+    z.flush(zlib.constants.ZSTD_e_flush, () => {
+      try { done(JSON.parse(Buffer.concat(chunks.splice(0)).toString())); } catch (e) { fail(e.message); }
+    });
+  };
+}
+
 function worker() {
   const events = loadEvents(process.env.DATA);
   const conns = [];
@@ -27,6 +42,7 @@ function worker() {
       const ws = new WebSocket(`ws://${HOST}:8080/ws?id=${id}`, { perMessageDeflate: MODE.startsWith('deflate') });
       const c = { id, subs: subscriptionsOf(id), msgs: 0, tracked, seq: new Map() };
       const rx = MODE === 'tinywire' && verify ? new Receiver() : null;
+      const unzstd = MODE === 'zstd' && verify ? zstdReader(fail) : null;
       ws.on('open', () => { conns.push(c); resolve(true); });
       ws.on('error', () => resolve(false));
       ws.on('message', (data, isBinary) => {
@@ -42,9 +58,14 @@ function worker() {
         } else if (!verify) {
           c.msgs++;
           return;
+        } else if (MODE === 'zstd') {
+          return unzstd(data, check);
         } else {
           try { ev = JSON.parse(data.toString()); } catch (e) { return fail(e.message); }
         }
+        check(ev);
+      });
+      function check(ev) {
         c.msgs++;
         const lat = Date.now() - ev.sent;
         hist[lat < 0 ? 0 : lat > 2000 ? 2001 : lat]++;
@@ -52,7 +73,7 @@ function worker() {
         if (last !== undefined && ev.s !== last + 1) fail(`channel ${ev.ch}: got ${ev.s} after ${last}`);
         c.seq.set(ev.ch, ev.s);
         try { assert.deepStrictEqual(ev, eventFor(events, ev.ch, ev.s, ev.sent)); } catch { fail(`channel ${ev.ch} message ${ev.s} differs`); }
-      });
+      }
     });
   }
   process.on('message', async (m) => {

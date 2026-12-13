@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 374" width="840" height="374" role="img" aria-label="Server memory as connections grow, for WebSocket (default), ws + permessage-deflate, ws + JSON + zstd, ws + tinywire">
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:13px;fill:#666}
+.card{fill:#fff;stroke:rgba(11,11,11,.1)}.title{font-size:15px;font-weight:600;fill:#191919}.ink{fill:#191919}.strong{font-weight:600}
+.grid{stroke:#e7e7e7}.axis{stroke:#c2c2c2}
+.s0{stroke:#8a8a8a;fill:#8a8a8a}.s1{stroke:#257de0;fill:#257de0}.s2{stroke:#f47230;fill:#f47230}.s3{stroke:#00b894;fill:#00b894}
+.line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.dot{stroke:#fff;stroke-width:2}.bar{stroke:none}
+@media (prefers-color-scheme:dark){text{fill:#9c9c9c}.card{fill:#191919;stroke:rgba(255,255,255,.1)}.title,.ink{fill:#efefef}
+.grid{stroke:#303030}.axis{stroke:#474747}
+.s0{stroke:#7d7d7d;fill:#7d7d7d}.s1{stroke:#338ced;fill:#338ced}.s2{stroke:#e76624;fill:#e76624}.s3{stroke:#00a888;fill:#00a888}
+.line{fill:none}.dot{stroke:#191919}.bar{stroke:none}}
+</style>
+<rect class="card" x=".5" y=".5" width="839" height="373" rx="12"/>
+<text class="title" x="32" y="40">Server memory as connections grow</text><text x="32" y="60">MB of resident memory while broadcasting from one CPU core</text>
+<line class="line s0" x1="32" y1="88" x2="50" y2="88"/><text class="ink" x="58" y="92">WebSocket (default)</text>
+<line class="line s2" x1="218.8" y1="88" x2="236.8" y2="88"/><text class="ink" x="244.8" y="92">ws + permessage-deflate</text>
+<line class="line s3" x1="434.4" y1="88" x2="452.4" y2="88"/><text class="ink" x="460.4" y="92">ws + JSON + zstd</text>
+<line class="line s1" x1="599.5999999999999" y1="88" x2="617.5999999999999" y2="88"/><text class="ink" x="625.5999999999999" y="92">ws + tinywire</text>
+<line class="axis" x1="72" y1="330.0" x2="540" y2="330.0"/><text x="62" y="334.0" text-anchor="end">0</text>
+<line class="grid" x1="72" y1="280.0" x2="540" y2="280.0"/><text x="62" y="284.0" text-anchor="end">400</text>
+<line class="grid" x1="72" y1="230.0" x2="540" y2="230.0"/><text x="62" y="234.0" text-anchor="end">800</text>
+<line class="grid" x1="72" y1="180.0" x2="540" y2="180.0"/><text x="62" y="184.0" text-anchor="end">1,200</text>
+<line class="grid" x1="72" y1="130.0" x2="540" y2="130.0"/><text x="62" y="134.0" text-anchor="end">1,600</text>
+<text x="165.6" y="352" text-anchor="middle">1,000</text>
+<text x="306.0" y="352" text-anchor="middle">2,500</text>
+<text x="540.0" y="352" text-anchor="middle">5,000</text>
+<text x="72" y="352">connections</text>
+<polyline class="line s0" points="165.6,316.6 306.0,314.6 540.0,310.4"/>
+<circle class="dot s0" cx="165.6" cy="316.6" r="4.5"><title>WebSocket (default): 107 MB at 1,000 connections</title></circle>
+<circle class="dot s0" cx="306.0" cy="314.6" r="4.5"><title>WebSocket (default): 123 MB at 2,500 connections</title></circle>
+<circle class="dot s0" cx="540.0" cy="310.4" r="4.5"><title>WebSocket (default): 157 MB at 5,000 connections</title></circle>
+<text class="ink" x="554" y="326.4">WebSocket (default)  ·  157 MB</text>
+<polyline class="line s2" points="165.6,244.0 306.0,217.0 540.0,146.1"/>
+<circle class="dot s2" cx="165.6" cy="244.0" r="4.5"><title>ws + permessage-deflate: 688 MB at 1,000 connections</title></circle>
+<circle class="dot s2" cx="306.0" cy="217.0" r="4.5"><title>ws + permessage-deflate: 904 MB at 2,500 connections</title></circle>
+<circle class="dot s2" cx="540.0" cy="146.1" r="4.5"><title>ws + permessage-deflate: 1,471 MB at 5,000 connections</title></circle>
+<text class="ink" x="554" y="150.1">ws + permessage-deflate  ·  1,471 MB</text>
+<circle class="dot s3" cx="165.6" cy="224.6" r="4.5"><title>ws + JSON + zstd: 843 MB at 1,000 connections</title></circle>
+<text class="ink" x="165.6" y="210.6" text-anchor="middle">ws + JSON + zstd  ·  843 MB</text>
+<polyline class="line s1" points="165.6,306.5 306.0,304.3 540.0,301.0"/>
+<circle class="dot s1" cx="165.6" cy="306.5" r="4.5"><title>ws + tinywire: 188 MB at 1,000 connections</title></circle>
+<circle class="dot s1" cx="306.0" cy="304.3" r="4.5"><title>ws + tinywire: 205 MB at 2,500 connections</title></circle>
+<circle class="dot s1" cx="540.0" cy="301.0" r="4.5"><title>ws + tinywire: 232 MB at 5,000 connections</title></circle>
+<text class="ink strong" x="554" y="295.0">ws + tinywire  ·  232 MB</text>
+</svg>

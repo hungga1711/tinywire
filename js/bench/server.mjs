@@ -2,8 +2,10 @@
 //   MODE=plain      JSON text frames, no compression
 //   MODE=deflate    permessage-deflate with context takeover (one zlib stream per connection)
 //   MODE=deflate0   permessage-deflate without context takeover
+//   MODE=zstd       JSON through one zstd stream per connection, binary frames
 //   MODE=tinywire   tinywire binary frames, WebSocket compression off
 import http from 'node:http';
+import zlib from 'node:zlib';
 import { WebSocketServer } from 'ws';
 import { Hub } from '../src/index.js';
 import { CHANNELS, loadEvents, subscriptionsOf, channelPicker, eventFor } from './workload.mjs';
@@ -14,7 +16,25 @@ const pick = channelPicker(99);
 const hub = MODE === 'tinywire' ? new Hub() : null;
 const chans = Array.from({ length: CHANNELS }, () => ({ seq: 0, subs: new Set() }));
 const sockets = [];
-let joins = 0, dead = 0;
+let joins = 0, dead = 0, compressing = 0;
+
+const Z = zlib.constants;
+const zstdParams = { [Z.ZSTD_c_compressionLevel]: 6, [Z.ZSTD_c_windowLog]: 18, [Z.ZSTD_c_hashLog]: 16, [Z.ZSTD_c_chainLog]: 16 };
+// Driven the way ws drives permessage-deflate: write, flush, send what came out.
+function zstdSender(ws) {
+  const z = zlib.createZstdCompress({ params: zstdParams });
+  const chunks = [];
+  z.on('data', (c) => chunks.push(c));
+  ws.on('close', () => z.destroy());
+  return (text) => {
+    compressing++;
+    z.write(text);
+    z.flush(Z.ZSTD_e_flush, () => {
+      compressing--;
+      if (ws.readyState === 1) ws.send(Buffer.concat(chunks.splice(0)));
+    });
+  };
+}
 
 const pmd = MODE === 'deflate' ? { threshold: 0 }
   : MODE === 'deflate0' ? { threshold: 0, serverNoContextTakeover: true, clientNoContextTakeover: true }
@@ -29,6 +49,7 @@ wss.on('connection', (ws, req) => {
   const id = +new URL(req.url, 'http://x').searchParams.get('id');
   sockets.push(ws._socket);
   joins++;
+  if (MODE === 'zstd') ws.sendZstd = zstdSender(ws);
   for (const c of subscriptionsOf(id)) {
     if (hub) hub.subscribe('c' + c, ws);
     else chans[c].subs.add(ws);
@@ -52,7 +73,8 @@ function publish(c, sent) {
   const ev = eventFor(events, c, ++ch.seq, sent);
   if (hub) return hub.publish('c' + c, ev);
   const text = JSON.stringify(ev);
-  for (const ws of ch.subs) ws.send(text);
+  if (MODE === 'zstd') for (const ws of ch.subs) ws.sendZstd(text);
+  else for (const ws of ch.subs) ws.send(text);
   return ch.subs.size;
 }
 
@@ -83,7 +105,7 @@ function run(rate, durMs) {
       if (i < n) return burst > 0 ? setImmediate(tick) : setTimeout(tick, 1);
       // let queued writes (and zlib work) drain before reading the counters
       const drain = () => {
-        let pending = 0;
+        let pending = compressing;
         for (const s of sockets) pending += s.writableLength;
         if (MODE.startsWith('deflate')) for (const ws of wss.clients) pending += ws.bufferedAmount;
         if (pending > 0 && performance.now() - start < durMs + 5000) return setTimeout(drain, 20);

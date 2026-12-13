@@ -32,18 +32,18 @@ Each message is encoded and compressed once, and every subscriber of the
 channel receives the same bytes. No schema, no native build, works with the
 WebSocket library you already use, in Node.js and browsers.
 
-![tinywire against ws with and without permessage-deflate: memory, throughput and bytes](docs/chart.svg)
+![Messages per second: WebSocket default, permessage-deflate, JSON + zstd, tinywire](docs/throughput.svg)
 
-Broadcasting to 1,000 connections from one CPU core:
+![Bytes per message: WebSocket default, permessage-deflate, JSON + zstd, tinywire](docs/bytes.svg)
 
-| | `ws` | `ws` + permessage-deflate | **`ws` + tinywire** |
-|---|---:|---:|---:|
-| Messages per second | 2,000 | 250 | **1,500** |
-| Bytes per message | 503 | 105 | **78** |
-| Server memory, 1,000 connections | 107 MB | 609–767 MB | **188 MB** |
-| Server memory, 5,000 connections | 157 MB | 1,419–1,524 MB | **232 MB** |
+Broadcasting to 1,000 connections from one CPU core. "JSON + zstd" keeps one
+zstd stream per connection, the way permessage-deflate keeps one deflate stream.
 
-Every decoded message was checked against the original. [All benchmarks →](docs/benchmarks.md)
+![Server memory as connections grow](docs/memory.svg)
+
+JSON + zstd ran out of its 2 GB at 500 messages per second, so it has one
+point. Every decoded message was checked against the original.
+[All benchmarks →](docs/benchmarks.md)
 
 ## How it works
 
@@ -147,25 +147,19 @@ A damaged frame makes `decode` throw; close the connection then.
 git clone https://github.com/hungga1711/tinywire && cd tinywire/js && npm install
 node example/server.mjs      # in another terminal: node example/client.mjs
 npm run bench                # bytes and CPU per message, against JSON and deflate
-npm run bench:fanout         # a ws server with 1,000 clients, three ways
+npm run bench:fanout         # a ws server with 1,000 clients, each way
 ```
 
 In the example, every message after the first is 15 bytes on the wire.
 
 ## Per message
 
-225,882 real chat messages on one stream, Node.js:
-
-| | JSON | deflate stream | zstd stream | **tinywire** |
-|---|---:|---:|---:|---:|
-| Bytes | 466 | 83.7 | 85.9 | **55.1** |
-| Encode | 0.8 µs | 53.8 µs | 47.3 µs | **6.5 µs** |
-| Decode | 1.1 µs | 44.6 µs | 44.5 µs | **2.3 µs** |
+![Bytes, encode time and decode time per message](docs/per-message.svg)
 
 ## What it costs
 
 - **Plain JSON is faster**: under 1 µs to encode against 6 µs, and 2,000
-  messages per second against 1,500 in the table above.
+  messages per second against 1,500 in the chart above.
 - **A new connection downloads state**: a 6 KB dictionary once, plus 2–4 KB per
   channel.
 - **One 35 ms pause** when the hub trains its dictionary, after the first 2,000
@@ -195,10 +189,5 @@ ev, err := rx.Decode(frame)
 On one core with 1,000 connections it passes 3,000 messages per second in
 70–78 MB, where a zstd stream per connection passes 500 in 805–882 MB.
 Linux, cgo and static libzstd 1.5+. Examples are in [`example/`](example).
-
-## Status
-
-Prototype: the wire format will change. Tested in Node.js 18–24, Chromium,
-Firefox and WebKit.
 
 [Benchmarks and how to reproduce them](docs/benchmarks.md) · [MIT license](LICENSE)

@@ -9,9 +9,11 @@
 import { fork, spawn } from 'node:child_process';
 import { once } from 'node:events';
 import readline from 'node:readline';
+import zlib from 'node:zlib';
 
 const dir = new URL('.', import.meta.url).pathname;
-const names = { plain: 'ws, no compression', deflate: 'ws + permessage-deflate', tinywire: 'ws + tinywire' };
+const names = { plain: 'ws, no compression', deflate: 'ws + permessage-deflate', zstd: 'ws + JSON + zstd', tinywire: 'ws + tinywire' };
+if (!zlib.createZstdCompress) delete names.zstd; // Node 22.15+
 const table = {};
 
 for (const mode of Object.keys(names)) {

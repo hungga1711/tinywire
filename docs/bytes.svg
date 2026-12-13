@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 220" width="840" height="220" role="img" aria-label="Bytes per message: WebSocket (default) 503, ws + permessage-deflate 105, ws + JSON + zstd 92.0, ws + tinywire 77.6">
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:13px;fill:#666}
+.card{fill:#fff;stroke:rgba(11,11,11,.1)}.title{font-size:15px;font-weight:600;fill:#191919}.ink{fill:#191919}.strong{font-weight:600}
+.grid{stroke:#e7e7e7}.axis{stroke:#c2c2c2}
+.s0{stroke:#8a8a8a;fill:#8a8a8a}.s1{stroke:#257de0;fill:#257de0}.s2{stroke:#f47230;fill:#f47230}.s3{stroke:#00b894;fill:#00b894}
+.line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.dot{stroke:#fff;stroke-width:2}.bar{stroke:none}
+@media (prefers-color-scheme:dark){text{fill:#9c9c9c}.card{fill:#191919;stroke:rgba(255,255,255,.1)}.title,.ink{fill:#efefef}
+.grid{stroke:#303030}.axis{stroke:#474747}
+.s0{stroke:#7d7d7d;fill:#7d7d7d}.s1{stroke:#338ced;fill:#338ced}.s2{stroke:#e76624;fill:#e76624}.s3{stroke:#00a888;fill:#00a888}
+.line{fill:none}.dot{stroke:#191919}.bar{stroke:none}}
+</style>
+<rect class="card" x=".5" y=".5" width="839" height="219" rx="12"/>
+<text class="title" x="32" y="40">Bytes per message</text><text x="32" y="60">Real chat messages, as written to the socket; smaller is better</text>
+<text class="ink" x="32" y="93">WebSocket (default)</text><path class="bar s0" d="M220,78h376.0a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-376.0z"><title>WebSocket (default): 503 bytes</title></path><text class="ink" x="610.0" y="93">503 bytes</text>
+<text class="ink" x="32" y="125">ws + permessage-deflate</text><path class="bar s2" d="M220,110h75.5a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-75.5z"><title>ws + permessage-deflate: 105 bytes</title></path><text class="ink" x="309.5" y="125">105 bytes</text>
+<text class="ink" x="32" y="157">ws + JSON + zstd</text><path class="bar s3" d="M220,142h65.5a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-65.5z"><title>ws + JSON + zstd: 92.0 bytes</title></path><text class="ink" x="299.5" y="157">92.0 bytes</text>
+<text class="ink strong" x="32" y="189">ws + tinywire</text><path class="bar s1" d="M220,174h54.6a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4h-54.6z"><title>ws + tinywire: 77.6 bytes</title></path><text class="ink strong" x="288.6" y="189">77.6 bytes  ·  26% smaller than permessage-deflate</text>
+<line class="axis" x1="220" y1="72" x2="220" y2="200"/>
+</svg>
