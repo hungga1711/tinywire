@@ -198,8 +198,7 @@ Linux, cgo and static libzstd 1.5+. Examples are in [`example/`](example).
 
 ## Status
 
-Prototype: the wire format will change, and the package is not on npm yet
-(install from `js/` in this repository until it is). Tested in Node.js 18–24,
-Chromium, Firefox and WebKit.
+Prototype: the wire format will change. Tested in Node.js 18–24, Chromium,
+Firefox and WebKit.
 
 [Benchmarks and how to reproduce them](docs/benchmarks.md) · [MIT license](LICENSE)
